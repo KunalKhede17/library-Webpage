@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+            color: white;
+            padding: 5rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+            border-color: #2980b9;
+        }
+        
+        .stats-card {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .stats-card i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+        
+        .stats-card .number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .member-card {
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .book-card {
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .section-title {
+            position: relative;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-book-half me-2"></i>LibraSys
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#"><i class="bi bi-house-door me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#books"><i class="bi bi-book me-1"></i> Books</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#members"><i class="bi bi-people me-1"></i> Members</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#borrowing"><i class="bi bi-journal-check me-1"></i> Borrowing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#reports"><i class="bi bi-graph-up me-1"></i> Reports</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about"><i class="bi bi-info-circle me-1"></i> About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="display-4 fw-bold mb-3">Library Management System</h1>
+                    <p class="lead mb-4">Manage your library efficiently with our comprehensive system. Track books, members, borrowing records, and generate reports.</p>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-light btn-lg rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#loginModal">
+                            <i class="bi bi-person-circle me-2"></i>Login
+                        </button>
+                        <button class="btn btn-outline-light btn-lg rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#registerModal">
+                            <i class="bi bi-person-plus me-2"></i>Register
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-6 text-center">
+                    <i class="bi bi-bookshelf" style="font-size: 10rem; color: rgba(255,255,255,0.2);"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="card stats-card">
+                        <i class="bi bi-book"></i>
+                        <div class="number" id="totalBooks">1,248</div>
+                        <h5>Total Books</h5>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card stats-card">
+                        <i class="bi bi-people"></i>
+                        <div class="number" id="totalMembers">856</div>
+                        <h5>Members</h5>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card stats-card">
+                        <i class="bi bi-journal-arrow-down"></i>
+                        <div class="number" id="borrowedBooks">324</div>
+                        <h5>Borrowed Books</h5>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card stats-card">
+                        <i class="bi bi-journal-check"></i>
+                        <div class="number" id="availableBooks">924</div>
+                        <h5>Available Books</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Books Section -->
+    <section id="books" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Library Books</h2>
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addBookModal">
+                        <i class="bi bi-plus-circle me-2"></i>Add New Book
+                    </button>
+                </div>
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Search books...">
+                        <button class="btn btn-outline-secondary" type="button">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-4" id="booksContainer">
+                <!-- Books will be dynamically loaded here -->
+                <div class="col-lg-4 col-md-6 book-card">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">The Great Gatsby</h5>
+                            <p class="card-text">
+                                <strong>Author:</strong> F. Scott Fitzgerald<br>
+                                <strong>ISBN:</strong> 978-0-7432-7356-5<br>
+                                <strong>Genre:</strong> Fiction<br>
+                                <strong>Published:</strong> 1925<br>
+                                <strong>Status:</strong> <span class="badge bg-success">Available</span>
+                            </p>
+                            <div class="d-flex justify-content-between">
+                                <button class="btn btn-sm btn-outline-primary">View Details</button>
+                                <button class="btn btn-sm btn-outline-success">Borrow</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 book-card">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">To Kill a Mockingbird</h5>
+                            <p class="card-text">
+                                <strong>Author:</strong> Harper Lee<br>
+                                <strong>ISBN:</strong> 978-0-06-112008-4<br>
+                                <strong>Genre:</strong> Fiction<br>
+                                <strong>Published:</strong> 1960<br>
+                                <strong>Status:</strong> <span class="badge bg-warning">Borrowed</span>
+                            </p>
+                            <div class="d-flex justify-content-between">
+                                <button class="btn btn-sm btn-outline-primary">View Details</button>
+                                <button class="btn btn-sm btn-outline-secondary" disabled>Not Available</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 book-card">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">1984</h5>
+                            <p class="card-text">
+                                <strong>Author:</strong> George Orwell<br>
+                                <strong>ISBN:</strong> 978-0-452-28423-4<br>
+                                <strong>Genre:</strong> Dystopian Fiction<br>
+                                <strong>Published:</strong> 1949<br>
+                                <strong>Status:</strong> <span class="badge bg-success">Available</span>
+                            </p>
+                            <div class="d-flex justify-content-between">
+                                <button class="btn btn-sm btn-outline-primary">View Details</button>
+                                <button class="btn btn-sm btn-outline-success">Borrow</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Members Section -->
+    <section id="members" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Library Members</h2>
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addMemberModal">
+                        <i class="bi bi-plus-circle me-2"></i>Add New Member
+                    </button>
+                </div>
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Search members...">
+                        <button class="btn btn-outline-secondary" type="button">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-4" id="membersContainer">
+                <!-- Members will be dynamically loaded here -->
+                <div class="col-lg-4 col-md-6 member-card">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">John Doe</h5>
+                            <p class="card-text">
+                                <strong>ID:</strong> LIB001<br>
+                                <strong>Email:</strong> john@example.com<br>
+                                <strong>Phone:</strong> +1 234 567 8900<br>
+                                <strong>Join Date:</strong> 2023-01-15<br>
+                                <strong>Status:</strong> <span class="badge bg-success">Active</span>
+                            </p>
+                            <div class="d-flex justify-content-between">
+                                <button class="btn btn-sm btn-outline-primary">View Details</button>
+                                <button class="btn btn-sm btn-outline-info">Edit</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 member-card">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Jane Smith</h5>
+                            <p class="card-text">
+                                <strong>ID:</strong> LIB002<br>
+                                <strong>Email:</strong> jane@example.com<br>
+                                <strong>Phone:</strong> +1 234 567 8901<br>
+                                <strong>Join Date:</strong> 2023-02-20<br>
+                                <strong>Status:</strong> <span class="badge bg-success">Active</span>
+                            </p>
+                            <div class="d-flex justify-content-between">
+                                <button class="btn btn-sm btn-outline-primary">View Details</button>
+                                <button class="btn btn-sm btn-outline-info">Edit</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 member-card">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Robert Johnson</h5>
+                            <p class="card-text">
+                                <strong>ID:</strong> LIB003<br>
+                                <strong>Email:</strong> robert@example.com<br>
+                                <strong>Phone:</strong> +1 234 567 8902<br>
+                                <strong>Join Date:</strong> 2023-03-10<br>
+                                <strong>Status:</strong> <span class="badge bg-danger">Inactive</span>
+                            </p>
+                            <div class="d-flex justify-content-between">
+                                <button class="btn btn-sm btn-outline-primary">View Details</button>
+                                <button class="btn btn-sm btn-outline-info">Edit</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Borrowing Section -->
+    <section id="borrowing" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Borrowing Records</h2>
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#borrowBookModal">
+                        <i class="bi bi-journal-plus me-2"></i>Borrow Book
+                    </button>
+                </div>
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Search borrowing records...">
+                        <button class="btn btn-outline-secondary" type="button">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Borrow ID</th>
+                            <th>Member Name</th>
+                            <th>Book Title</th>
+                            <th>Borrow Date</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>BORROW001</td>
+                            <td>John Doe</td>
+                            <td>The Great Gatsby</td>
+                            <td>2023-10-15</td>
+                            <td>2023-11-15</td>
+                            <td><span class="badge bg-warning">Overdue</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-success">Return</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>BORROW002</td>
+                            <td>Jane Smith</td>
+                            <td>1984</td>
+                            <td>2023-10-20</td>
+                            <td>2023-11-20</td>
+                            <td><span class="badge bg-info">Active</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-secondary" disabled>Return</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>BORROW003</td>
+                            <td>Robert Johnson</td>
+                            <td>To Kill a Mockingbird</td>
+                            <td>2023-10-25</td>
+                            <td>2023-11-25</td>
+                            <td><span class="badge bg-success">Returned</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-secondary" disabled>N/A</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Login to Library System</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="loginEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">Remember me</label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Login</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal fade" id="registerModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Register New Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="registerForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="firstName" class="form-label">First Name</label>
+                                <input type="text" class="form-control" id="firstName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="lastName" class="form-label">Last Name</label>
+                                <input type="text" class="form-control" id="lastName" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regEmail" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="regEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="regPassword" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label">Confirm Password</label>
+                            <input type="password" class="form-control" id="confirmPassword" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="phone">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Register</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Book Modal -->
+    <div class="modal fade" id="addBookModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Book</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addBookForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="bookTitle" class="form-label">Title</label>
+                                <input type="text" class="form-control" id="bookTitle" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="bookAuthor" class="form-label">Author</label>
+                                <input type="text" class="form-control" id="bookAuthor" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="bookISBN" class="form-label">ISBN</label>
+                                <input type="text" class="form-control" id="bookISBN" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="bookGenre" class="form-label">Genre</label>
+                                <select class="form-select" id="bookGenre" required>
+                                    <option value="">Select Genre</option>
+                                    <option value="Fiction">Fiction</option>
+                                    <option value="Non-Fiction">Non-Fiction</option>
+                                    <option value="Science">Science</option>
+                                    <option value="Technology">Technology</option>
+                                    <option value="History">History</option>
+                                    <option value="Biography">Biography</option>
+                                    <option value="Children">Children</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="bookPublished" class="form-label">Published Year</label>
+                                <input type="number" class="form-control" id="bookPublished" min="1000" max="2024" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="bookCopies" class="form-label">Number of Copies</label>
+                                <input type="number" class="form-control" id="bookCopies" min="1" value="1" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="bookDescription" class="form-label">Description</label>
+                            <textarea class="form-control" id="bookDescription" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Add Book</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Member Modal -->
+    <div class="modal fade" id="addMemberModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Member</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addMemberForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="memberFirstName" class="form-label">First Name</label>
+                                <input type="text" class="form-control" id="memberFirstName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="memberLastName" class="form-label">Last Name</label>
+                                <input type="text" class="form-control" id="memberLastName" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="memberEmail" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="memberEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="memberPhone" class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="memberPhone">
+                        </div>
+                        <div class="mb-3">
+                            <label for="memberAddress" class="form-label">Address</label>
+                            <textarea class="form-control" id="memberAddress" rows="2"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Add Member</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Borrow Book Modal -->
+    <div class="modal fade" id="borrowBookModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Borrow Book</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="borrowBookForm">
+                        <div class="mb-3">
+                            <label for="borrowMember" class="form-label">Select Member</label>
+                            <select class="form-select" id="borrowMember" required>
+                                <option value="">Choose a member</option>
+                                <option value="LIB001">John Doe (LIB001)</option>
+                                <option value="LIB002">Jane Smith (LIB002)</option>
+                                <option value="LIB003">Robert Johnson (LIB003)</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="borrowBook" class="form-label">Select Book</label>
+                            <select class="form-select" id="borrowBook" required>
+                                <option value="">Choose a book</option>
+                                <option value="BOOK001">The Great Gatsby</option>
+                                <option value="BOOK003">1984</option>
+                            </select>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="borrowDate" class="form-label">Borrow Date</label>
+                                <input type="date" class="form-control" id="borrowDate" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="dueDate" class="form-label">Due Date</label>
+                                <input type="date" class="form-control" id="dueDate" required>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Borrow Book</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5>LibraSys</h5>
+                    <p>A comprehensive library management system designed to streamline library operations and enhance user experience.</p>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-light">Home</a></li>
+                        <li><a href="#books" class="text-light">Books</a></li>
+                        <li><a href="#members" class="text-light">Members</a></li>
+                        <li><a href="#borrowing" class="text-light">Borrowing</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact Us</h5>
+                    <p>
+                        <i class="bi bi-geo-alt me-2"></i> 123 Library Street, City<br>
+                        <i class="bi bi-telephone me-2"></i> +1 234 567 8900<br>
+                        <i class="bi bi-envelope me-2"></i> info@librarysys.com
+                    </p>
+                </div>
+            </div>
+            <hr class="my-4 bg-light">
+            <div class="text-center">
+                <p>&copy; 2023 LibraSys. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Sample data for the library system
+        const libraryData = {
+            books: [
+                {
+                    id: 'BOOK001',
+                    title: 'The Great Gatsby',
+                    author: 'F. Scott Fitzgerald',
+                    isbn: '978-0-7432-7356-5',
+                    genre: 'Fiction',
+                    published: 1925,
+                    copies: 3,
+                    available: 2,
+                    description: 'A classic novel set in the summer of 1922, exploring themes of wealth, love, social ideals, and the American Dream.'
+                },
+                {
+                    id: 'BOOK002',
+                    title: 'To Kill a Mockingbird',
+                    author: 'Harper Lee',
+                    isbn: '978-0-06-112008-4',
+                    genre: 'Fiction',
+                    published: 1960,
+                    copies: 2,
+                    available: 0,
+                    description: 'A gripping tale of racial injustice and childhood innocence in the American South.'
+                },
+                {
+                    id: 'BOOK003',
+                    title: '1984',
+                    author: 'George Orwell',
+                    isbn: '978-0-452-28423-4',
+                    genre: 'Dystopian Fiction',
+                    published: 1949,
+                    copies: 4,
+                    available: 3,
+                    description: 'A dystopian social science fiction novel about totalitarian control and surveillance.'
+                }
+            ],
+            members: [
+                {
+                    id: 'LIB001',
+                    firstName: 'John',
+                    lastName: 'Doe',
+                    email: 'john@example.com',
+                    phone: '+1 234 567 8900',
+                    joinDate: '2023-01-15',
+                    status: 'Active'
+                },
+                {
+                    id: 'LIB002',
+                    firstName: 'Jane',
+                    lastName: 'Smith',
+                    email: 'jane@example.com',
+                    phone: '+1 234 567 8901',
+                    joinDate: '2023-02-20',
+                    status: 'Active'
+                },
+                {
+                    id: 'LIB003',
+                    firstName: 'Robert',
+                    lastName: 'Johnson',
+                    email: 'robert@example.com',
+                    phone: '+1 234 567 8902',
+                    joinDate: '2023-03-10',
+                    status: 'Inactive'
+                }
+            ],
+            borrowing: [
+                {
+                    id: 'BORROW001',
+                    memberId: 'LIB001',
+                    bookId: 'BOOK002',
+                    borrowDate: '2023-10-15',
+                    dueDate: '2023-11-15',
+                    returnDate: null,
+                    status: 'Overdue'
+                },
+                {
+                    id: 'BORROW002',
+                    memberId: 'LIB002',
+                    bookId: 'BOOK003',
+                    borrowDate: '2023-10-20',
+                    dueDate: '2023-11-20',
+                    returnDate: null,
+                    status: 'Active'
+                },
+                {
+                    id: 'BORROW003',
+                    memberId: 'LIB003',
+                    bookId: 'BOOK002',
+                    borrowDate: '2023-10-25',
+                    dueDate: '2023-11-25',
+                    returnDate: '2023-11-22',
+                    status: 'Returned'
+                }
+            ]
+        };
+
+        // Initialize the page with sample data
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set today's date as default for borrow date
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('borrowDate').value = today;
+            
+            // Calculate tomorrow's date for due date
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('dueDate').value = tomorrow.toISOString().split('T')[0];
+            
+            // Update statistics
+            updateStats();
+        });
+
+        function updateStats() {
+            // Calculate statistics based on sample data
+            const totalBooks = libraryData.books.reduce((sum, book) => sum + book.copies, 0);
+            const totalMembers = libraryData.members.length;
+            const borrowedBooks = libraryData.borrowing.filter(record => 
+                record.status === 'Active' || record.status === 'Overdue'
+            ).length;
+            const availableBooks = totalBooks - borrowedBooks;
+
+            document.getElementById('totalBooks').textContent = totalBooks.toLocaleString();
+            document.getElementById('totalMembers').textContent = totalMembers.toLocaleString();
+            document.getElementById('borrowedBooks').textContent = borrowedBooks.toLocaleString();
+            document.getElementById('availableBooks').textContent = availableBooks.toLocaleString();
+        }
+
+        // Form submission handlers
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Login functionality would be implemented in a full system.');
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Registration functionality would be implemented in a full system.');
+        });
+
+        document.getElementById('addBookForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Book added successfully! (In a full system, this would save to a database)');
+            // Close modal
+            bootstrap.Modal.getInstance(document.getElementById('addBookModal')).hide();
+        });
+
+        document.getElementById('addMemberForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Member added successfully! (In a full system, this would save to a database)');
+            // Close modal
+            bootstrap.Modal.getInstance(document.getElementById('addMemberModal')).hide();
+        });
+
+        document.getElementById('borrowBookForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Book borrowed successfully! (In a full system, this would update the database)');
+            // Close modal
+            bootstrap.Modal.getInstance(document.getElementById('borrowBookModal')).hide();
+        });
+    </script>
+</body>
+</html>
